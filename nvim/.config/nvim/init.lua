@@ -159,14 +159,14 @@ vim.lsp.enable("ruff")
 vim.lsp.enable("clangd")
 
 -- LSP Keybinds
-vim.keymap.set("n", "<leader>lr", builtin.lsp_references)
-vim.keymap.set("n", "<leader>lo", builtin.lsp_document_symbols)
-vim.keymap.set("n", "<leader>li", builtin.lsp_implementations)
-vim.keymap.set("n", "<leader>ld", builtin.lsp_type_definitions)
-vim.keymap.set("n", "<leader>lc", vim.lsp.buf.declaration, { desc = "Go to declaration" })
-vim.keymap.set("n", "<leader>la", vim.lsp.buf.code_action, { desc = "Code action" })
-vim.keymap.set("n", "<leader>ll", vim.lsp.codelens.run, { desc = "Run code lens" })
-vim.keymap.set("n", "<leader>lg", "gx", { remap = true, desc = "Open link under cursor" })
+-- grn -> buffer rename
+-- gx -> open link under cursor
+vim.keymap.set("n", "grr", builtin.lsp_references)
+vim.keymap.set("n", "gO", builtin.lsp_document_symbols)
+vim.keymap.set("n", "gri", builtin.lsp_implementations)
+vim.keymap.set("n", "grt", builtin.lsp_type_definitions)
+vim.eymap.set("n", "gra", vim.lsp.buf.code_action, { desc = "Code action" })
+vim.keymap.set("n", "grx", vim.lsp.codelens.run, { desc = "Run code lens" })
 vim.keymap.set("n", "<leader>pd", function()
   vim.diagnostic.setloclist()
 end)
@@ -175,8 +175,8 @@ vim.keymap.set("n", "K", function()
   require("pretty_hover").hover()
 end, { desc = "Pretty LSP hover" })
 
--- Popup menu: include LSP suggestions while typing
-vim.opt.autocomplete = true
+-- Popup menu: LSP suggestions on call
+vim.opt.autocomplete = false
 vim.opt.complete:append("o")
 vim.opt.completeopt = { "menu", "menuone", "noselect" }
 
